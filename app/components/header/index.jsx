@@ -2,11 +2,14 @@ import { useLoaderData } from "react-router";
 import TopMenu from "./TopMenu";
 import SlideMenu from "./SlideMenu";
 import Logo from "~/components/Logo";
-import Headroom from "react-headroom";
+import HeadroomModule from "react-headroom";
 import ClientOnly from "~/components/ClientOnly";
 import { motion } from "framer-motion";
 
 import { slideInRight, slideInLeft } from "~/utils/motion-variants";
+
+// Vite 8 no longer unwraps the default export of CommonJS packages on the client.
+const Headroom = HeadroomModule.default ?? HeadroomModule;
 
 const HeaderContent = ({ logo, headerNav }) => (
   <header className="w-full bg-char">

@@ -1,6 +1,9 @@
 import React, { useState } from "react";
-import Collapsible from "@kunukn/react-collapse";
+import CollapsibleModule from "@kunukn/react-collapse";
 import { GoChevronRight as ChevronRight } from "react-icons/go";
+
+// Vite 8 no longer unwraps the default export of CommonJS packages on the client.
+const Collapsible = CollapsibleModule.default ?? CollapsibleModule;
 
 const Collapse = ({ trigger, children, className, ...props }) => {
   const [open, setOpen] = useState(false);

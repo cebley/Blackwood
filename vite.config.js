@@ -1,7 +1,11 @@
 import { reactRouter } from "@react-router/dev/vite";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-  plugins: [reactRouter(), tsconfigPaths()],
+  plugins: [reactRouter()],
+  resolve: {
+    // Mirrors the "~/*" path in tsconfig.json.
+    alias: { "~": fileURLToPath(new URL("./app", import.meta.url)) },
+  },
 });
